@@ -1,0 +1,16 @@
+Rank,Feature,Description,Mean |SHAP|,Gain importance (%)
+1,ICULOS,Hours since ICU admission,0.294,27.38
+2,HospAdmTime,Hospital-to-ICU admission time,0.165,5.07
+3,Resp_mean24,"Respiratory rate, 24-h mean",0.106,3.63
+4,Temp_max6,"Temperature, 6-h maximum",0.060,2.76
+5,Temp_cnt6,"Temperature, no. of measurements in last 6 h",0.059,1.17
+6,ShockIndex,Shock index (HR/SBP),0.058,1.32
+7,Resp_min6,"Respiratory rate, 6-h minimum",0.052,1.33
+8,MAP_mean24,"Mean arterial pressure, 24-h mean",0.047,1.83
+9,Resp_std24,"Respiratory rate, 24-h SD",0.047,1.74
+10,SBP_std24,"Systolic BP, 24-h SD",0.041,1.91
+11,Temp,Current temperature,0.041,2.38
+12,MAP_min6,"Mean arterial pressure, 6-h minimum",0.034,0.92
+13,Temp_mean24,"Temperature, 24-h mean",0.033,2.8
+14,Temp_std24,"Temperature, 24-h SD",0.032,2.22
+15,Resp_std6,"Respiratory rate, 6-h SD",0.031,0.8

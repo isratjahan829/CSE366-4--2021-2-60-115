@@ -1,0 +1,7 @@
+Model,Configuration,Training data,Training time (s)
+LightGBM (proposed),"learning_rate=0.03, num_leaves=63, min_child_samples=400, subsample=0.8, colsample_bytree=0.7, λ=1, trees=119 (early stopping)",All training hours,10.6
+XGBoost,"learning_rate=0.03, max_depth=6, min_child_weight=5, subsample=0.8, colsample_bytree=0.7, λ=1, trees=245 (early stopping)",All training hours,25.0
+Random Forest,"300 trees, min_samples_leaf=20, max_features=√p, max_samples=0.5, median imputation",40 % stratified subsample,63.5
+Logistic Regression,"L2 penalty, C=1.0, lbfgs, median imputation + standardisation",All training hours,15.2
+MLP,"2 hidden layers (128, 64), ReLU, Adam (lr=1e-3), batch 1024, α=1e-4, early stopping (epochs run=8)",40 % stratified subsample,6.9
+NEWS / qSOFA / SIRS (vitals),Rule-based scores from latest vitals; no training,—,—

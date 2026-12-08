@@ -1,0 +1,6 @@
+Configuration,Features,AUROC (A),AUPRC (A),Utility (A),AUROC (B),AUPRC (B),Utility (B)
+Current values + context only,16,0.796,0.104,0.386,0.758,0.074,0.253
++ measurement-process features,37,0.807,0.111,0.409,0.753,0.071,0.255
++ 6-h temporal window features,86,0.81,0.12,0.409,0.758,0.075,0.252
+Full framework (+ 24-h context) [proposed],100,0.808,0.122,0.41,0.765,0.072,0.252
+Full framework + laboratory values (reference),126,0.821,0.12,0.419,0.798,0.071,0.288

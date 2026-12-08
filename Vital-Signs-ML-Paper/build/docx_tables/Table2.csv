@@ -1,0 +1,9 @@
+Feature family,Definition (causal: uses hours ≤ t only),Number of features
+Context,"Age, sex, hospital-to-ICU admission time, hours since ICU admission",4
+Current value,"Last observed (forward-filled) value of HR, SpO2, Temp, SBP, MAP, DBP, Resp",7
+Measurement process,"Measured-this-hour indicator, hours since last measurement, no. of measurements in last 6 h (×7 vitals)",21
+Short-term dynamics (6 h),"Mean, SD, min, max, least-squares slope of observed values (×7)",35
+Longer-term context (24 h),Mean and SD of observed values (×7),14
+Change,Difference from value 1 h and 6 h earlier (×7),14
+Clinical composites,"Shock index, pulse pressure, vital-sign NEWS, qSOFA and SIRS components",5
+Total,,100

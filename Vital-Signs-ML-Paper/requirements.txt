@@ -1,0 +1,12 @@
+# Versions frozen to releases available in 2023 (tested with Python 3.11)
+numpy==1.26.2
+pandas==2.1.4
+scipy==1.11.4
+scikit-learn==1.3.2
+lightgbm==4.1.0
+xgboost==2.0.2
+shap==0.44.0
+matplotlib==3.8.2
+pyarrow==14.0.1
+openpyxl==3.1.2
+jupyter

@@ -1,0 +1,7 @@
+Model / component,Median latency per patient-hour (ms),p95 latency (ms),Batch throughput (patient-hours/s),Model size (MB)
+LightGBM (proposed),0.15,0.19,"614,621",0.84
+XGBoost,0.08,0.12,"713,827",1.28
+Random Forest,54.86,78.06,"68,511",46.83
+Logistic Regression,0.17,0.3,"704,935",0.01
+MLP,0.16,0.2,"614,183",0.26
+Streaming pipeline (feature update + LightGBM),16.13,21.54,—,—

@@ -1,0 +1,17 @@
+Test set,Model,Septic patients detected before onset (%),Septic patients alarmed within 12 h before onset (%),Non-septic patients without any alarm (%),Patient-level PPV (%),"Median lead time, h [IQR]",Alarm events per patient-day,False-alarm events per non-septic patient-day
+Internal (A),LightGBM (proposed),83.2,79.6,53.7,14.8,28 [9–73],0.67,0.65
+Internal (A),XGBoost,84.9,80.2,53.9,15.1,26 [8–72],0.65,0.63
+Internal (A),Random Forest,76.0,70.1,57.2,14.6,27 [10–76],0.63,0.59
+Internal (A),Logistic Regression,73.5,69.8,51.4,12.7,32 [10–76],0.88,0.83
+Internal (A),MLP,73.5,70.9,51.0,12.6,32 [9–74],1.01,0.92
+Internal (A),NEWS (vitals),72.6,63.1,36.5,9.9,26 [8–76],1.41,1.35
+Internal (A),qSOFA (vitals),42.5,27.1,67.8,11.3,24 [10–64],0.56,0.54
+Internal (A),SIRS (vitals),79.1,68.2,31.2,10.0,27 [8–75],1.5,1.45
+External (B),LightGBM (proposed),70.9,66.0,59.8,9.7,32 [9–80],0.55,0.53
+External (B),XGBoost,69.1,64.2,61.0,9.7,35 [9–82],0.53,0.51
+External (B),Random Forest,76.5,71.8,54.1,9.2,31 [8–77],0.67,0.66
+External (B),Logistic Regression,68.2,65.0,53.1,8.1,33 [10–78],0.87,0.83
+External (B),MLP,65.8,61.6,52.1,7.7,35 [10–84],0.96,0.91
+External (B),NEWS (vitals),71.8,59.5,46.6,7.5,30 [8–77],1.12,1.08
+External (B),qSOFA (vitals),37.6,22.9,75.9,8.6,30 [9–76],0.37,0.35
+External (B),SIRS (vitals),76.0,63.4,42.3,7.4,30 [8–73],1.16,1.13

@@ -1,0 +1,17 @@
+Characteristic,Hospital A (development),Hospital B (external validation)
+"Patients, n","20,336","20,000"
+"Septic patients, n (%)","1,790 (8.8)","1,142 (5.7)"
+"Patient-hours, n","790,215","761,995"
+"Positive (SepsisLabel=1) hours, n (%)","17,136 (2.17)","10,780 (1.41)"
+"Age, years, median [IQR]",65 [52–76],62 [50–72]
+"Male sex, n (%)","11,834 (58.2)","10,732 (53.7)"
+"ICU length of record, h, median [IQR]",39 [25–47],38 [23–47]
+"Sepsis onset hour (septic), median [IQR]",34 [13–77],34 [9–79]
+"Missing hourly HR, %",7.7,12.1
+"Missing hourly O2Sat, %",12.0,14.1
+"Missing hourly Temp, %",66.2,66.1
+"Missing hourly SBP, %",15.2,13.9
+"Missing hourly MAP, %",10.2,14.8
+"Missing hourly DBP, %",48.1,13.9
+"Missing hourly Resp, %",9.8,21.1
+"Missing hourly EtCO2, %",100.0,92.4

@@ -1,0 +1,5 @@
+Partition,Hospital,Patients,Septic patients,Patient-hours,Positive hours (%)
+train,A,14234,1253,551986,2.18
+validation,A,2034,179,79877,2.15
+internal_test,A,4068,358,158352,2.16
+external,B,20000,1142,761995,1.41

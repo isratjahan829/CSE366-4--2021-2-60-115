@@ -1,0 +1,1103 @@
+{
+ "v": {
+  "python": "3.11.15",
+  "numpy": "1.26.2",
+  "pandas": "2.1.4",
+  "scikit-learn": "1.3.2",
+  "lightgbm": "4.1.0",
+  "xgboost": "2.0.2",
+  "shap": "0.44.0",
+  "matplotlib": "3.8.2",
+  "cpu_cores": 4,
+  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+ },
+ "nfeat": 100,
+ "cores": 4,
+ "stream_updates": 2281,
+ "stream_patients": 60,
+ "stream": {
+  "n_updates": 2281,
+  "n_patients": 60,
+  "max_abs_feature_diff": 0.0,
+  "feature_ms_median": 15.525912000157405,
+  "inference_ms_median": 0.6010150000292924,
+  "total_ms_p95": 21.542872000281932,
+  "hardware": "4-core CPU (cloud VM), no GPU"
+ },
+ "thr": {
+  "LightGBM (proposed)": 0.023584475750481372,
+  "XGBoost": 0.023599112426457194,
+  "Random Forest": 0.03621081675216986,
+  "Logistic Regression": 0.02770547163640279,
+  "MLP": 0.03281860799693742,
+  "NEWS (vitals)": 5.0,
+  "qSOFA (vitals)": 2.0,
+  "SIRS (vitals)": 2.0
+ },
+ "lgb": {
+  "objective": "binary",
+  "learning_rate": 0.03,
+  "n_estimators": 119,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.7,
+  "reg_lambda": 1.0,
+  "random_state": 2023,
+  "n_jobs": 4,
+  "verbose": -1,
+  "num_leaves": 63,
+  "min_child_samples": 400
+ },
+ "case_septic": "p100100",
+ "case_nonseptic": "p111270",
+ "t1": {
+  "Patients, n": [
+   "20,336",
+   "20,000"
+  ],
+  "Septic patients, n (%)": [
+   "1,790 (8.8)",
+   "1,142 (5.7)"
+  ],
+  "Patient-hours, n": [
+   "790,215",
+   "761,995"
+  ],
+  "Positive (SepsisLabel=1) hours, n (%)": [
+   "17,136 (2.17)",
+   "10,780 (1.41)"
+  ],
+  "Age, years, median [IQR]": [
+   "65 [52–76]",
+   "62 [50–72]"
+  ],
+  "Male sex, n (%)": [
+   "11,834 (58.2)",
+   "10,732 (53.7)"
+  ],
+  "ICU length of record, h, median [IQR]": [
+   "39 [25–47]",
+   "38 [23–47]"
+  ],
+  "Sepsis onset hour (septic), median [IQR]": [
+   "34 [13–77]",
+   "34 [9–79]"
+  ],
+  "Missing hourly HR, %": [
+   "7.7",
+   "12.1"
+  ],
+  "Missing hourly O2Sat, %": [
+   "12.0",
+   "14.1"
+  ],
+  "Missing hourly Temp, %": [
+   "66.2",
+   "66.1"
+  ],
+  "Missing hourly SBP, %": [
+   "15.2",
+   "13.9"
+  ],
+  "Missing hourly MAP, %": [
+   "10.2",
+   "14.8"
+  ],
+  "Missing hourly DBP, %": [
+   "48.1",
+   "13.9"
+  ],
+  "Missing hourly Resp, %": [
+   "9.8",
+   "21.1"
+  ],
+  "Missing hourly EtCO2, %": [
+   "100.0",
+   "92.4"
+  ]
+ },
+ "nA": "20,336",
+ "nB": "20,000",
+ "npat": "40,336",
+ "ntrain": "14,234",
+ "nval": "2,034",
+ "ntest": "4,068",
+ "perf": {
+  "A": {
+   "LightGBM (proposed)": {
+    "Model": "LightGBM (proposed)",
+    "AUROC": 0.808,
+    "AUROC 95% CI": "[0.789–0.826]",
+    "AUPRC": 0.122,
+    "AUPRC 95% CI": "[0.104–0.143]",
+    "Utility": 0.41,
+    "Utility 95% CI": "[0.373–0.445]",
+    "Sensitivity": 0.638,
+    "Specificity": 0.821,
+    "PPV": 0.073,
+    "F1": 0.13,
+    "Brier": "0.02"
+   },
+   "XGBoost": {
+    "Model": "XGBoost",
+    "AUROC": 0.812,
+    "AUROC 95% CI": "[0.794–0.830]",
+    "AUPRC": 0.117,
+    "AUPRC 95% CI": "[0.101–0.135]",
+    "Utility": 0.406,
+    "Utility 95% CI": "[0.366–0.445]",
+    "Sensitivity": 0.635,
+    "Specificity": 0.822,
+    "PPV": 0.073,
+    "F1": 0.13,
+    "Brier": "0.0201"
+   },
+   "Random Forest": {
+    "Model": "Random Forest",
+    "AUROC": 0.789,
+    "AUROC 95% CI": "[0.770–0.809]",
+    "AUPRC": 0.116,
+    "AUPRC 95% CI": "[0.099–0.135]",
+    "Utility": 0.369,
+    "Utility 95% CI": "[0.331–0.406]",
+    "Sensitivity": 0.548,
+    "Specificity": 0.858,
+    "PPV": 0.079,
+    "F1": 0.138,
+    "Brier": "0.02"
+   },
+   "Logistic Regression": {
+    "Model": "Logistic Regression",
+    "AUROC": 0.753,
+    "AUROC 95% CI": "[0.733–0.775]",
+    "AUPRC": 0.091,
+    "AUPRC 95% CI": "[0.079–0.111]",
+    "Utility": 0.326,
+    "Utility 95% CI": "[0.294–0.363]",
+    "Sensitivity": 0.531,
+    "Specificity": 0.836,
+    "PPV": 0.066,
+    "F1": 0.118,
+    "Brier": "0.0208"
+   },
+   "MLP": {
+    "Model": "MLP",
+    "AUROC": 0.75,
+    "AUROC 95% CI": "[0.730–0.772]",
+    "AUPRC": 0.092,
+    "AUPRC 95% CI": "[0.079–0.107]",
+    "Utility": 0.328,
+    "Utility 95% CI": "[0.293–0.360]",
+    "Sensitivity": 0.49,
+    "Specificity": 0.869,
+    "PPV": 0.076,
+    "F1": 0.132,
+    "Brier": "0.0205"
+   },
+   "NEWS (vitals)": {
+    "Model": "NEWS (vitals)",
+    "AUROC": 0.626,
+    "AUROC 95% CI": "[0.606–0.646]",
+    "AUPRC": 0.034,
+    "AUPRC 95% CI": "[0.030–0.039]",
+    "Utility": 0.103,
+    "Utility 95% CI": "[0.069–0.137]",
+    "Sensitivity": 0.281,
+    "Specificity": 0.867,
+    "PPV": 0.044,
+    "F1": 0.077,
+    "Brier": "—"
+   },
+   "qSOFA (vitals)": {
+    "Model": "qSOFA (vitals)",
+    "AUROC": 0.584,
+    "AUROC 95% CI": "[0.568–0.601]",
+    "AUPRC": 0.027,
+    "AUPRC 95% CI": "[0.024–0.030]",
+    "Utility": 0.022,
+    "Utility 95% CI": "[0.006–0.039]",
+    "Sensitivity": 0.075,
+    "Specificity": 0.96,
+    "PPV": 0.039,
+    "F1": 0.052,
+    "Brier": "—"
+   },
+   "SIRS (vitals)": {
+    "Model": "SIRS (vitals)",
+    "AUROC": 0.627,
+    "AUROC 95% CI": "[0.607–0.646]",
+    "AUPRC": 0.034,
+    "AUPRC 95% CI": "[0.030–0.037]",
+    "Utility": 0.121,
+    "Utility 95% CI": "[0.083–0.161]",
+    "Sensitivity": 0.382,
+    "Specificity": 0.803,
+    "PPV": 0.041,
+    "F1": 0.074,
+    "Brier": "—"
+   }
+  },
+  "B": {
+   "LightGBM (proposed)": {
+    "Model": "LightGBM (proposed)",
+    "AUROC": 0.765,
+    "AUROC 95% CI": "[0.751–0.779]",
+    "AUPRC": 0.072,
+    "AUPRC 95% CI": "[0.063–0.081]",
+    "Utility": 0.252,
+    "Utility 95% CI": "[0.228–0.277]",
+    "Sensitivity": 0.527,
+    "Specificity": 0.859,
+    "PPV": 0.051,
+    "F1": 0.093,
+    "Brier": "0.0137"
+   },
+   "XGBoost": {
+    "Model": "XGBoost",
+    "AUROC": 0.749,
+    "AUROC 95% CI": "[0.733–0.763]",
+    "AUPRC": 0.069,
+    "AUPRC 95% CI": "[0.062–0.079]",
+    "Utility": 0.249,
+    "Utility 95% CI": "[0.225–0.277]",
+    "Sensitivity": 0.512,
+    "Specificity": 0.865,
+    "PPV": 0.051,
+    "F1": 0.093,
+    "Brier": "0.0139"
+   },
+   "Random Forest": {
+    "Model": "Random Forest",
+    "AUROC": 0.77,
+    "AUROC 95% CI": "[0.759–0.781]",
+    "AUPRC": 0.08,
+    "AUPRC 95% CI": "[0.071–0.093]",
+    "Utility": 0.268,
+    "Utility 95% CI": "[0.243–0.296]",
+    "Sensitivity": 0.551,
+    "Specificity": 0.856,
+    "PPV": 0.052,
+    "F1": 0.095,
+    "Brier": "0.0137"
+   },
+   "Logistic Regression": {
+    "Model": "Logistic Regression",
+    "AUROC": 0.721,
+    "AUROC 95% CI": "[0.708–0.736]",
+    "AUPRC": 0.055,
+    "AUPRC 95% CI": "[0.049–0.062]",
+    "Utility": 0.194,
+    "Utility 95% CI": "[0.168–0.224]",
+    "Sensitivity": 0.462,
+    "Specificity": 0.863,
+    "PPV": 0.046,
+    "F1": 0.084,
+    "Brier": "0.0143"
+   },
+   "MLP": {
+    "Model": "MLP",
+    "AUROC": 0.699,
+    "AUROC 95% CI": "[0.687–0.713]",
+    "AUPRC": 0.051,
+    "AUPRC 95% CI": "[0.046–0.057]",
+    "Utility": 0.17,
+    "Utility 95% CI": "[0.146–0.193]",
+    "Sensitivity": 0.4,
+    "Specificity": 0.881,
+    "PPV": 0.046,
+    "F1": 0.083,
+    "Brier": "0.0143"
+   },
+   "NEWS (vitals)": {
+    "Model": "NEWS (vitals)",
+    "AUROC": 0.643,
+    "AUROC 95% CI": "[0.631–0.656]",
+    "AUPRC": 0.027,
+    "AUPRC 95% CI": "[0.025–0.030]",
+    "Utility": 0.049,
+    "Utility 95% CI": "[0.028–0.071]",
+    "Sensitivity": 0.273,
+    "Specificity": 0.889,
+    "PPV": 0.034,
+    "F1": 0.061,
+    "Brier": "—"
+   },
+   "qSOFA (vitals)": {
+    "Model": "qSOFA (vitals)",
+    "AUROC": 0.578,
+    "AUROC 95% CI": "[0.569–0.591]",
+    "AUPRC": 0.018,
+    "AUPRC 95% CI": "[0.017–0.020]",
+    "Utility": 0.014,
+    "Utility 95% CI": "[0.004–0.024]",
+    "Sensitivity": 0.072,
+    "Specificity": 0.972,
+    "PPV": 0.035,
+    "F1": 0.047,
+    "Brier": "—"
+   },
+   "SIRS (vitals)": {
+    "Model": "SIRS (vitals)",
+    "AUROC": 0.627,
+    "AUROC 95% CI": "[0.615–0.640]",
+    "AUPRC": 0.023,
+    "AUPRC 95% CI": "[0.021–0.025]",
+    "Utility": 0.012,
+    "Utility 95% CI": "[-0.013–0.041]",
+    "Sensitivity": 0.323,
+    "Specificity": 0.847,
+    "PPV": 0.029,
+    "F1": 0.054,
+    "Brier": "—"
+   }
+  }
+ },
+ "paired": {
+  "A": {
+   "XGBoost": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔAUROC",
+     "Mean difference": -0.004,
+     "95% CI": "[-0.008–-0.000]",
+     "Bootstrap P (two-sided)": 0.04
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.006,
+     "95% CI": "[-0.002–0.013]",
+     "Bootstrap P (two-sided)": 0.08
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.004,
+     "95% CI": "[-0.007–0.014]",
+     "Bootstrap P (two-sided)": 0.48
+    }
+   },
+   "Random Forest": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.02,
+     "95% CI": "[0.010–0.030]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.007,
+     "95% CI": "[-0.006–0.018]",
+     "Bootstrap P (two-sided)": 0.33
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.043,
+     "95% CI": "[0.017–0.069]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "Logistic Regression": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.055,
+     "95% CI": "[0.042–0.068]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.03,
+     "95% CI": "[0.017–0.043]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.083,
+     "95% CI": "[0.056–0.111]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "MLP": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "MLP",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.058,
+     "95% CI": "[0.045–0.072]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "MLP",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.031,
+     "95% CI": "[0.018–0.047]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "MLP",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.084,
+     "95% CI": "[0.052–0.114]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "NEWS (vitals)": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.182,
+     "95% CI": "[0.154–0.205]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.089,
+     "95% CI": "[0.070–0.107]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.306,
+     "95% CI": "[0.269–0.349]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "qSOFA (vitals)": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.225,
+     "95% CI": "[0.204–0.247]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.097,
+     "95% CI": "[0.076–0.115]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.389,
+     "95% CI": "[0.348–0.425]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "SIRS (vitals)": {
+    "AUROC": {
+     "Test set": "Internal (A)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.181,
+     "95% CI": "[0.155–0.204]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "Internal (A)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.09,
+     "95% CI": "[0.071–0.108]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "Internal (A)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.288,
+     "95% CI": "[0.245–0.336]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   }
+  },
+  "B": {
+   "XGBoost": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.016,
+     "95% CI": "[0.011–0.021]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.002,
+     "95% CI": "[-0.001–0.005]",
+     "Bootstrap P (two-sided)": 0.19
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "XGBoost",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.003,
+     "95% CI": "[-0.004–0.011]",
+     "Bootstrap P (two-sided)": 0.47
+    }
+   },
+   "Random Forest": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔAUROC",
+     "Mean difference": -0.005,
+     "95% CI": "[-0.012–0.002]",
+     "Bootstrap P (two-sided)": 0.12
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔAUPRC",
+     "Mean difference": -0.009,
+     "95% CI": "[-0.016–-0.003]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "Random Forest",
+     "Metric": "ΔUtility",
+     "Mean difference": -0.016,
+     "95% CI": "[-0.027–-0.006]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "Logistic Regression": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.043,
+     "95% CI": "[0.033–0.053]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.017,
+     "95% CI": "[0.011–0.025]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "Logistic Regression",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.057,
+     "95% CI": "[0.041–0.074]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "MLP": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "MLP",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.065,
+     "95% CI": "[0.055–0.075]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "MLP",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.021,
+     "95% CI": "[0.015–0.027]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "MLP",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.081,
+     "95% CI": "[0.064–0.097]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "NEWS (vitals)": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.121,
+     "95% CI": "[0.109–0.134]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.045,
+     "95% CI": "[0.037–0.053]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "NEWS (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.203,
+     "95% CI": "[0.181–0.228]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "qSOFA (vitals)": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.186,
+     "95% CI": "[0.172–0.200]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.054,
+     "95% CI": "[0.045–0.062]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "qSOFA (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.237,
+     "95% CI": "[0.215–0.260]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   },
+   "SIRS (vitals)": {
+    "AUROC": {
+     "Test set": "External (B)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔAUROC",
+     "Mean difference": 0.137,
+     "95% CI": "[0.125–0.152]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "AUPRC": {
+     "Test set": "External (B)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔAUPRC",
+     "Mean difference": 0.05,
+     "95% CI": "[0.041–0.058]",
+     "Bootstrap P (two-sided)": 0.0
+    },
+    "Utility": {
+     "Test set": "External (B)",
+     "Comparator": "SIRS (vitals)",
+     "Metric": "ΔUtility",
+     "Mean difference": 0.239,
+     "95% CI": "[0.215–0.264]",
+     "Bootstrap P (two-sided)": 0.0
+    }
+   }
+  }
+ },
+ "shap": [
+  {
+   "f": "ICULOS",
+   "d": "Hours since ICU admission"
+  },
+  {
+   "f": "HospAdmTime",
+   "d": "Hospital-to-ICU admission time"
+  },
+  {
+   "f": "Resp_mean24",
+   "d": "Respiratory rate, 24-h mean"
+  },
+  {
+   "f": "Temp_max6",
+   "d": "Temperature, 6-h maximum"
+  },
+  {
+   "f": "Temp_cnt6",
+   "d": "Temperature, no. of measurements in last 6 h"
+  },
+  {
+   "f": "ShockIndex",
+   "d": "Shock index (HR/SBP)"
+  },
+  {
+   "f": "Resp_min6",
+   "d": "Respiratory rate, 6-h minimum"
+  },
+  {
+   "f": "MAP_mean24",
+   "d": "Mean arterial pressure, 24-h mean"
+  },
+  {
+   "f": "Resp_std24",
+   "d": "Respiratory rate, 24-h SD"
+  },
+  {
+   "f": "SBP_std24",
+   "d": "Systolic BP, 24-h SD"
+  },
+  {
+   "f": "Temp",
+   "d": "Current temperature"
+  },
+  {
+   "f": "MAP_min6",
+   "d": "Mean arterial pressure, 6-h minimum"
+  },
+  {
+   "f": "Temp_mean24",
+   "d": "Temperature, 24-h mean"
+  },
+  {
+   "f": "Temp_std24",
+   "d": "Temperature, 24-h SD"
+  },
+  {
+   "f": "Resp_std6",
+   "d": "Respiratory rate, 6-h SD"
+  }
+ ],
+ "pl": {
+  "A": {
+   "LightGBM (proposed)": {
+    "Test set": "Internal (A)",
+    "Model": "LightGBM (proposed)",
+    "Septic patients detected before onset (%)": 83.2,
+    "Septic patients alarmed within 12 h before onset (%)": 79.6,
+    "Non-septic patients without any alarm (%)": 53.7,
+    "Patient-level PPV (%)": 14.8,
+    "Median lead time, h [IQR]": "28 [9–73]",
+    "Alarm events per patient-day": 0.67,
+    "False-alarm events per non-septic patient-day": 0.65
+   },
+   "XGBoost": {
+    "Test set": "Internal (A)",
+    "Model": "XGBoost",
+    "Septic patients detected before onset (%)": 84.9,
+    "Septic patients alarmed within 12 h before onset (%)": 80.2,
+    "Non-septic patients without any alarm (%)": 53.9,
+    "Patient-level PPV (%)": 15.1,
+    "Median lead time, h [IQR]": "26 [8–72]",
+    "Alarm events per patient-day": 0.65,
+    "False-alarm events per non-septic patient-day": 0.63
+   },
+   "Random Forest": {
+    "Test set": "Internal (A)",
+    "Model": "Random Forest",
+    "Septic patients detected before onset (%)": 76.0,
+    "Septic patients alarmed within 12 h before onset (%)": 70.1,
+    "Non-septic patients without any alarm (%)": 57.2,
+    "Patient-level PPV (%)": 14.6,
+    "Median lead time, h [IQR]": "27 [10–76]",
+    "Alarm events per patient-day": 0.63,
+    "False-alarm events per non-septic patient-day": 0.59
+   },
+   "Logistic Regression": {
+    "Test set": "Internal (A)",
+    "Model": "Logistic Regression",
+    "Septic patients detected before onset (%)": 73.5,
+    "Septic patients alarmed within 12 h before onset (%)": 69.8,
+    "Non-septic patients without any alarm (%)": 51.4,
+    "Patient-level PPV (%)": 12.7,
+    "Median lead time, h [IQR]": "32 [10–76]",
+    "Alarm events per patient-day": 0.88,
+    "False-alarm events per non-septic patient-day": 0.83
+   },
+   "MLP": {
+    "Test set": "Internal (A)",
+    "Model": "MLP",
+    "Septic patients detected before onset (%)": 73.5,
+    "Septic patients alarmed within 12 h before onset (%)": 70.9,
+    "Non-septic patients without any alarm (%)": 51.0,
+    "Patient-level PPV (%)": 12.6,
+    "Median lead time, h [IQR]": "32 [9–74]",
+    "Alarm events per patient-day": 1.01,
+    "False-alarm events per non-septic patient-day": 0.92
+   },
+   "NEWS (vitals)": {
+    "Test set": "Internal (A)",
+    "Model": "NEWS (vitals)",
+    "Septic patients detected before onset (%)": 72.6,
+    "Septic patients alarmed within 12 h before onset (%)": 63.1,
+    "Non-septic patients without any alarm (%)": 36.5,
+    "Patient-level PPV (%)": 9.9,
+    "Median lead time, h [IQR]": "26 [8–76]",
+    "Alarm events per patient-day": 1.41,
+    "False-alarm events per non-septic patient-day": 1.35
+   },
+   "qSOFA (vitals)": {
+    "Test set": "Internal (A)",
+    "Model": "qSOFA (vitals)",
+    "Septic patients detected before onset (%)": 42.5,
+    "Septic patients alarmed within 12 h before onset (%)": 27.1,
+    "Non-septic patients without any alarm (%)": 67.8,
+    "Patient-level PPV (%)": 11.3,
+    "Median lead time, h [IQR]": "24 [10–64]",
+    "Alarm events per patient-day": 0.56,
+    "False-alarm events per non-septic patient-day": 0.54
+   },
+   "SIRS (vitals)": {
+    "Test set": "Internal (A)",
+    "Model": "SIRS (vitals)",
+    "Septic patients detected before onset (%)": 79.1,
+    "Septic patients alarmed within 12 h before onset (%)": 68.2,
+    "Non-septic patients without any alarm (%)": 31.2,
+    "Patient-level PPV (%)": 10.0,
+    "Median lead time, h [IQR]": "27 [8–75]",
+    "Alarm events per patient-day": 1.5,
+    "False-alarm events per non-septic patient-day": 1.45
+   }
+  },
+  "B": {
+   "LightGBM (proposed)": {
+    "Test set": "External (B)",
+    "Model": "LightGBM (proposed)",
+    "Septic patients detected before onset (%)": 70.9,
+    "Septic patients alarmed within 12 h before onset (%)": 66.0,
+    "Non-septic patients without any alarm (%)": 59.8,
+    "Patient-level PPV (%)": 9.7,
+    "Median lead time, h [IQR]": "32 [9–80]",
+    "Alarm events per patient-day": 0.55,
+    "False-alarm events per non-septic patient-day": 0.53
+   },
+   "XGBoost": {
+    "Test set": "External (B)",
+    "Model": "XGBoost",
+    "Septic patients detected before onset (%)": 69.1,
+    "Septic patients alarmed within 12 h before onset (%)": 64.2,
+    "Non-septic patients without any alarm (%)": 61.0,
+    "Patient-level PPV (%)": 9.7,
+    "Median lead time, h [IQR]": "35 [9–82]",
+    "Alarm events per patient-day": 0.53,
+    "False-alarm events per non-septic patient-day": 0.51
+   },
+   "Random Forest": {
+    "Test set": "External (B)",
+    "Model": "Random Forest",
+    "Septic patients detected before onset (%)": 76.5,
+    "Septic patients alarmed within 12 h before onset (%)": 71.8,
+    "Non-septic patients without any alarm (%)": 54.1,
+    "Patient-level PPV (%)": 9.2,
+    "Median lead time, h [IQR]": "31 [8–77]",
+    "Alarm events per patient-day": 0.67,
+    "False-alarm events per non-septic patient-day": 0.66
+   },
+   "Logistic Regression": {
+    "Test set": "External (B)",
+    "Model": "Logistic Regression",
+    "Septic patients detected before onset (%)": 68.2,
+    "Septic patients alarmed within 12 h before onset (%)": 65.0,
+    "Non-septic patients without any alarm (%)": 53.1,
+    "Patient-level PPV (%)": 8.1,
+    "Median lead time, h [IQR]": "33 [10–78]",
+    "Alarm events per patient-day": 0.87,
+    "False-alarm events per non-septic patient-day": 0.83
+   },
+   "MLP": {
+    "Test set": "External (B)",
+    "Model": "MLP",
+    "Septic patients detected before onset (%)": 65.8,
+    "Septic patients alarmed within 12 h before onset (%)": 61.6,
+    "Non-septic patients without any alarm (%)": 52.1,
+    "Patient-level PPV (%)": 7.7,
+    "Median lead time, h [IQR]": "35 [10–84]",
+    "Alarm events per patient-day": 0.96,
+    "False-alarm events per non-septic patient-day": 0.91
+   },
+   "NEWS (vitals)": {
+    "Test set": "External (B)",
+    "Model": "NEWS (vitals)",
+    "Septic patients detected before onset (%)": 71.8,
+    "Septic patients alarmed within 12 h before onset (%)": 59.5,
+    "Non-septic patients without any alarm (%)": 46.6,
+    "Patient-level PPV (%)": 7.5,
+    "Median lead time, h [IQR]": "30 [8–77]",
+    "Alarm events per patient-day": 1.12,
+    "False-alarm events per non-septic patient-day": 1.08
+   },
+   "qSOFA (vitals)": {
+    "Test set": "External (B)",
+    "Model": "qSOFA (vitals)",
+    "Septic patients detected before onset (%)": 37.6,
+    "Septic patients alarmed within 12 h before onset (%)": 22.9,
+    "Non-septic patients without any alarm (%)": 75.9,
+    "Patient-level PPV (%)": 8.6,
+    "Median lead time, h [IQR]": "30 [9–76]",
+    "Alarm events per patient-day": 0.37,
+    "False-alarm events per non-septic patient-day": 0.35
+   },
+   "SIRS (vitals)": {
+    "Test set": "External (B)",
+    "Model": "SIRS (vitals)",
+    "Septic patients detected before onset (%)": 76.0,
+    "Septic patients alarmed within 12 h before onset (%)": 63.4,
+    "Non-septic patients without any alarm (%)": 42.3,
+    "Patient-level PPV (%)": 7.4,
+    "Median lead time, h [IQR]": "30 [8–73]",
+    "Alarm events per patient-day": 1.16,
+    "False-alarm events per non-septic patient-day": 1.13
+   }
+  }
+ },
+ "abl": [
+  {
+   "Configuration": "Current values + context only",
+   "Features": 16,
+   "AUROC (A)": 0.796,
+   "AUPRC (A)": 0.104,
+   "Utility (A)": 0.386,
+   "AUROC (B)": 0.758,
+   "AUPRC (B)": 0.074,
+   "Utility (B)": 0.253
+  },
+  {
+   "Configuration": "+ measurement-process features",
+   "Features": 37,
+   "AUROC (A)": 0.807,
+   "AUPRC (A)": 0.111,
+   "Utility (A)": 0.409,
+   "AUROC (B)": 0.753,
+   "AUPRC (B)": 0.071,
+   "Utility (B)": 0.255
+  },
+  {
+   "Configuration": "+ 6-h temporal window features",
+   "Features": 86,
+   "AUROC (A)": 0.81,
+   "AUPRC (A)": 0.12,
+   "Utility (A)": 0.409,
+   "AUROC (B)": 0.758,
+   "AUPRC (B)": 0.075,
+   "Utility (B)": 0.252
+  },
+  {
+   "Configuration": "Full framework (+ 24-h context) [proposed]",
+   "Features": 100,
+   "AUROC (A)": 0.808,
+   "AUPRC (A)": 0.122,
+   "Utility (A)": 0.41,
+   "AUROC (B)": 0.765,
+   "AUPRC (B)": 0.072,
+   "Utility (B)": 0.252
+  },
+  {
+   "Configuration": "Full framework + laboratory values (reference)",
+   "Features": 126,
+   "AUROC (A)": 0.821,
+   "AUPRC (A)": 0.12,
+   "Utility (A)": 0.419,
+   "AUROC (B)": 0.798,
+   "AUPRC (B)": 0.071,
+   "Utility (B)": 0.288
+  }
+ ],
+ "alarm": [
+  {
+   "Alarm rule": "Raw risk ≥ θ* (proposed default)",
+   "Utility (A)": 0.41,
+   "Patients detected (A, %)": 83.2,
+   "False-alarm events / non-septic patient-day (A)": 0.65,
+   "Utility (B)": 0.252,
+   "Patients detected (B, %)": 70.9,
+   "False-alarm events / non-septic patient-day (B)": 0.53
+  },
+  {
+   "Alarm rule": "EMA-smoothed risk (α = 0.5)",
+   "Utility (A)": 0.404,
+   "Patients detected (A, %)": 82.1,
+   "False-alarm events / non-septic patient-day (A)": 0.47,
+   "Utility (B)": 0.237,
+   "Patients detected (B, %)": 68.6,
+   "False-alarm events / non-septic patient-day (B)": 0.39
+  },
+  {
+   "Alarm rule": "EMA-smoothed risk (α = 0.3)",
+   "Utility (A)": 0.406,
+   "Patients detected (A, %)": 77.4,
+   "False-alarm events / non-septic patient-day (A)": 0.34,
+   "Utility (B)": 0.241,
+   "Patients detected (B, %)": 63.5,
+   "False-alarm events / non-septic patient-day (B)": 0.28
+  },
+  {
+   "Alarm rule": "Raw risk ≥ θ for 2 consecutive hours",
+   "Utility (A)": 0.405,
+   "Patients detected (A, %)": 79.6,
+   "False-alarm events / non-septic patient-day (A)": 0.46,
+   "Utility (B)": 0.253,
+   "Patients detected (B, %)": 65.5,
+   "False-alarm events / non-septic patient-day (B)": 0.37
+  }
+ ],
+ "lat": {
+  "LightGBM (proposed)": {
+   "Model": "LightGBM (proposed)",
+   "Single-patient inference latency, ms (median)": 0.15,
+   "p95 latency, ms": 0.19,
+   "Batch throughput (patient-hours/s)": "614,621",
+   "Serialized model size (MB)": "0.84"
+  },
+  "XGBoost": {
+   "Model": "XGBoost",
+   "Single-patient inference latency, ms (median)": 0.08,
+   "p95 latency, ms": 0.12,
+   "Batch throughput (patient-hours/s)": "713,827",
+   "Serialized model size (MB)": "1.28"
+  },
+  "Random Forest": {
+   "Model": "Random Forest",
+   "Single-patient inference latency, ms (median)": 54.86,
+   "p95 latency, ms": 78.06,
+   "Batch throughput (patient-hours/s)": "68,511",
+   "Serialized model size (MB)": "46.83"
+  },
+  "Logistic Regression": {
+   "Model": "Logistic Regression",
+   "Single-patient inference latency, ms (median)": 0.17,
+   "p95 latency, ms": 0.3,
+   "Batch throughput (patient-hours/s)": "704,935",
+   "Serialized model size (MB)": "0.01"
+  },
+  "MLP": {
+   "Model": "MLP",
+   "Single-patient inference latency, ms (median)": 0.16,
+   "p95 latency, ms": 0.2,
+   "Batch throughput (patient-hours/s)": "614,183",
+   "Serialized model size (MB)": "0.26"
+  },
+  "Streaming pipeline (feature update + LightGBM)": {
+   "Model": "Streaming pipeline (feature update + LightGBM)",
+   "Single-patient inference latency, ms (median)": 16.13,
+   "p95 latency, ms": 21.54,
+   "Batch throughput (patient-hours/s)": "—",
+   "Serialized model size (MB)": "—"
+  }
+ }
+}

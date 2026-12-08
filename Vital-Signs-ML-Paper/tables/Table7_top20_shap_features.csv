@@ -1,0 +1,21 @@
+Rank,Feature,Mean |SHAP|,Gain importance (%)
+1,ICULOS,0.2936,27.38
+2,HospAdmTime,0.1646,5.07
+3,Resp_mean24,0.1061,3.63
+4,Temp_max6,0.0598,2.76
+5,Temp_cnt6,0.0588,1.17
+6,ShockIndex,0.058,1.32
+7,Resp_min6,0.0524,1.33
+8,MAP_mean24,0.0471,1.83
+9,Resp_std24,0.047,1.74
+10,SBP_std24,0.0413,1.91
+11,Temp,0.0411,2.38
+12,MAP_min6,0.0342,0.92
+13,Temp_mean24,0.0334,2.8
+14,Temp_std24,0.0323,2.22
+15,Resp_std6,0.0314,0.8
+16,O2Sat_mean24,0.031,1.89
+17,Age,0.0308,4.02
+18,SBP_mean24,0.0303,1.7
+19,HR_max6,0.0295,1.06
+20,NEWS_vital,0.0282,0.53
